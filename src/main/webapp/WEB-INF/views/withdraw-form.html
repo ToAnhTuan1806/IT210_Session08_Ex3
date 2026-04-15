@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 6px;
+            width: 250px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<h2>Rút tiền về ngân hàng</h2>
+
+<form th:action="@{/withdraw}" th:object="${withdraw}" method="post">
+
+    <div class="form-group">
+        <label>Số tiền rút:</label><br>
+        <input type="number" th:field="*{withdrawAmount}" placeholder="Nhập số tiền...">
+
+        <div class="error"
+             th:if="${#fields.hasErrors('withdrawAmount')}"
+             th:errors="*{withdrawAmount}">
+        </div>
+    </div>
+
+    <button type="submit">Rút tiền</button>
+
+</form>
+</body>
+</html>
